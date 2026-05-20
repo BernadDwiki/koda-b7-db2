@@ -37,11 +37,20 @@ SELECT c2.name AS customer_name, c1.name AS referrer_name
 FROM customers c1
 RIGHT JOIN customers c2 ON c2.referred_by = c1.id 
 
+SELECT c1.name AS customer_name, c2.name AS referrer_name
+FROM customers c1
+LEFT JOIN customers c2 ON c1.referred_by = c2.id 
+
 -- 2
 SELECT c2.name AS customer_name, c1.name AS referrer_name
 FROM customers c1
 RIGHT JOIN customers c2 ON c2.referred_by = c1.id
 WHERE c1.name IS NULL;
+
+SELECT c1.name AS customer_name, c2.name AS referrer_name
+FROM customers c1
+LEFT JOIN customers c2 ON c1.referred_by = c2.id 
+WHERE c2.name IS NULL;
 
 -- 3
 SELECT c1.name AS customer_name, COUNT(c2.name)
@@ -50,9 +59,21 @@ LEFT JOIN customers c2 ON c2.referred_by = c1.id
 GROUP BY c1.name
 ORDER BY c1.name
 
+SELECT c2.name AS customer_name, COUNT(c1.name)
+FROM customers c1
+RIGHT JOIN customers c2 ON c1.referred_by = c2.id 
+GROUP BY c2.name
+ORDER BY c2.name
+
 -- 4
 SELECT c1.name AS customer_name, COUNT(c2.name)
 FROM customers c1
 LEFT JOIN customers c2 ON c1.id  = c2.referred_by
 GROUP BY c1.name
 HAVING COUNT(c2.name) > 0
+
+SELECT c2.name AS customer_name, COUNT(c1.name)
+FROM customers c1
+RIGHT JOIN customers c2 ON c1.referred_by = c2.id 
+GROUP BY c2.name
+HAVING COUNT(c1.name) > 0
