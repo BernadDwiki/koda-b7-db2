@@ -48,9 +48,11 @@ SELECT c1.name AS customer_name, COUNT(c2.name)
 FROM customers c1
 LEFT JOIN customers c2 ON c2.referred_by = c1.id 
 GROUP BY c1.name
+ORDER BY c1.name
 
 -- 4
 SELECT c1.name AS customer_name, COUNT(c2.name)
 FROM customers c1
-JOIN customers c2 ON c1.id  = c2.referred_by
+LEFT JOIN customers c2 ON c1.id  = c2.referred_by
 GROUP BY c1.name
+HAVING COUNT(c2.name) > 0
